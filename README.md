@@ -50,7 +50,7 @@ The Codex suite includes all 58 top-level pstack skills at the revision in [psta
 
 - `eli5`: a self-contained visual HTML explanation.
 - `emil-design-eng`: interface polish, components, gestures, and animation.
-- `popquiz` runs persistent FSRS quizzes with optional Pangram checks. See [setup](skills/popquiz/SKILL.md).
+- `popquiz` runs FSRS quizzes in local SQLite or a shared private Supabase deck, with optional Pangram checks. See [setup](skills/popquiz/SKILL.md).
 - `social-card`: image composition with the bundled background.
 
 ## Codex usage

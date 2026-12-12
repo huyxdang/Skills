@@ -1,4 +1,4 @@
-"""Local Pop Quiz state. Use one transaction per turn or review."""
+"""Select one deck backend before opening any local deck."""
 import argparse
 import json
 import os
@@ -123,8 +123,22 @@ if __name__ == "__main__":
             p.add_argument("value")
         if name == "review":
             p.add_argument("grade", choices=[r.name for r in Rating])
+    for name in ("bind", "ack", "stale"):
+        cmd = sub.add_parser(name)
+        if name == "ack":
+            cmd.add_argument("rid")
+        else:
+            cmd.add_argument("cid", type=int)
+        cmd.add_argument("rev", type=int)
     os.umask(0o077)
     args = parser.parse_args()
     ROOT.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if os.path.lexists(ROOT / "shared-project"):
+        from shared import handle
+
+        print(json.dumps(handle(ROOT, args), ensure_ascii=False))
+        sys.exit(0)
+    if args.action in ("bind", "ack", "stale"):
+        parser.error("Shared mode required")
     with sqlite3.connect(ROOT / "reviews.sqlite3", timeout=10) as db:
         print(json.dumps(run(db, **vars(args)), ensure_ascii=False))

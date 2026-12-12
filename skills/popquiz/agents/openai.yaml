@@ -1,4 +1,4 @@
 interface:
   display_name: "Pop Quiz"
-  short_description: "Review due concepts with strict cross-project quizzes"
+  short_description: "Review due concepts with SQLite or shared Supabase"
   default_prompt: "Use $popquiz to ask me one due question."
