@@ -123,6 +123,7 @@ if __name__ == "__main__":
             p.add_argument("value")
         if name == "review":
             p.add_argument("grade", choices=[r.name for r in Rating])
+            p.add_argument("--issue", choices=["confusion","units","causality","overgeneralization","procedure","boundary"])
     for name in ("bind", "ack", "stale"):
         cmd = sub.add_parser(name)
         if name == "ack":
@@ -140,5 +141,7 @@ if __name__ == "__main__":
         sys.exit(0)
     if args.action in ("bind", "ack", "stale"):
         parser.error("Shared mode required")
+    if vars(args).pop("issue", None):
+        parser.error("Issue tracking requires shared mode")
     with sqlite3.connect(ROOT / "reviews.sqlite3", timeout=10) as db:
         print(json.dumps(run(db, **vars(args)), ensure_ascii=False))

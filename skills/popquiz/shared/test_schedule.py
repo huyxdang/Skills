@@ -78,3 +78,6 @@ with psycopg.connect(
         "select count(*),count(*) filter(where affects_schedule) from popquiz_private.reviews"
     ).fetchone() == (3, 1)
     print("capture, due, stale and duplicate requests, retries passed")
+    q((root / "learning.sql").read_text())
+    q((root / "test_learning.sql").read_text())
+    print("Learning checks passed")

@@ -64,20 +64,24 @@ def handle(root, args):
         if op == "review":
             if not cid or int(args.value) != cid:
                 raise ValueError("No matching lock")
-            if pending and answer != args.grade:
+            if args.issue and (missed or args.grade != "Again"):
+                raise ValueError("Only diagnose first misses")
+            metadata = args.grade + (":" + args.issue if args.issue else "")
+            issue = f"'{args.issue}'" if args.issue else "null"
+            if pending and answer != metadata:
                 raise ValueError("Resolve the pending request first")
             rid = pending or str(uuid.uuid4())
             mark = args.grade
             if missed:
                 mark = "RetryFail" if mark == "Again" else "RetryPass"
-            set_fields("pending=?,answer=?", rid, args.grade)
+            set_fields("pending=?,answer=?", rid, metadata)
             return request(
-                f"select '{rid}' as request_id,g.* from popquiz_private.grade({cid},{rev},'{mark}','{rid}') g"
+                f"select '{rid}' as request_id,g.* from popquiz_private.assess({cid},{rev},'{mark}','{rid}',{issue}) g"
             )
         if op == "ack":
             if not pending or pending != args.rid or args.rev != rev + 1:
                 raise ValueError("Receipt mismatch")
-            if answer == "Again":
+            if answer.split(":")[0] == "Again":
                 set_fields("revision=?,missed=1,pending=null,answer=null", args.rev)
                 return {"locked": cid, "missed": 1}
             set_fields(
@@ -96,7 +100,7 @@ def handle(root, args):
         if cid:
             return {
                 **request(
-                    f"select id,concept,revision from popquiz_private.cards where id={cid}"
+                    f"select * from popquiz_private.lesson({cid})"
                 ),
                 "locked": cid,
                 "revision": rev,
@@ -108,4 +112,4 @@ def handle(root, args):
         set_fields("previous=?,remaining=?", now, rem)
         if op == "check" and rem > 0:
             return {"locked": None}
-        return request("select * from popquiz_private.next_card()")
+        return request("select * from popquiz_private.lesson()")
