@@ -36,7 +36,7 @@ npx skills add huyxdang/Skills --skill poteto-mode -g
 
 ## Included skills
 
-The Codex suite includes all 58 top-level pstack skills at the revision in [pstack-source.json](pstack-source.json), plus `eli5`, `emil-design-eng`, and `social-card`: 61 skills total.
+The Codex suite includes all 58 top-level pstack skills at the revision in [pstack-source.json](pstack-source.json), plus `eli5`, `emil-design-eng`, `popquiz`, and `social-card`: 62 skills total.
 
 ### Engineering and communication workflows
 
@@ -50,6 +50,7 @@ The Codex suite includes all 58 top-level pstack skills at the revision in [psta
 
 - `eli5`: a self-contained visual HTML explanation.
 - `emil-design-eng`: interface polish, components, gestures, and animation.
+- `popquiz` runs persistent FSRS quizzes with optional Pangram checks. See [setup](skills/popquiz/SKILL.md).
 - `social-card`: image composition with the bundled background.
 
 ## Codex usage
