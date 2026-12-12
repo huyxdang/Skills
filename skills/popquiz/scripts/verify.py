@@ -39,7 +39,7 @@ def request(key, path, payload=None):
 def verify(answer):
     if not (ROOT / "pangram.enabled").is_file():
         return "disabled"
-    if len(answer.split()) < 50:
+    if len(answer.split()) < 20:
         return "short"
     key = subprocess.check_output(
         [
